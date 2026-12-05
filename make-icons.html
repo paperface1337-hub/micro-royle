@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Icon Generator</title>
+<style>body{background:#0b1512;color:#e9fff6;font-family:system-ui,sans-serif;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+height:100vh;gap:20px;margin:0}
+button{padding:14px 34px;border-radius:999px;border:none;font-weight:800;
+font-size:15px;letter-spacing:.1em;background:linear-gradient(180deg,#8cf5c0,#35d18a);
+color:#04120b;cursor:pointer}</style></head><body>
+<canvas id="c" width="512" height="512" style="width:180px;height:180px;border-radius:32px"></canvas>
+<button id="go">DOWNLOAD ICONS</button>
+<script>
+const c = document.getElementById('c'), x = c.getContext('2d');
+function draw(size){
+  c.width = c.height = size;
+  const s = size / 512;
+  x.setTransform(s,0,0,s,0,0);
+  x.fillStyle = '#0b1512'; x.fillRect(0,0,512,512);
+  x.save(); x.translate(256,256);
+  x.strokeStyle = 'rgba(111,216,255,.45)'; x.lineWidth = 10;
+  x.setLineDash([34,24]);
+  x.beginPath(); x.arc(0,0,170,0,Math.PI*2); x.stroke();
+  x.setLineDash([]);
+  x.strokeStyle = 'rgba(124,240,176,.5)'; x.lineWidth = 16;
+  x.beginPath(); x.arc(0,0,150,0,Math.PI*2); x.stroke();
+  x.strokeStyle = 'rgba(233,255,246,.85)'; x.lineWidth = 7;
+  x.beginPath(); x.arc(0,0,92,0,Math.PI*2); x.stroke();
+  x.fillStyle = '#4ad295';
+  x.beginPath(); x.arc(0,0,50,0,Math.PI*2); x.fill();
+  x.fillStyle = '#e9fff6';
+  x.fillRect(6,-9,118,18);
+  x.restore();
+}
+function save(size, name){
+  draw(size);
+  const a = document.createElement('a');
+  a.download = name;
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+document.getElementById('go').onclick = () => {
+  save(512, 'icon-512.png');
+  setTimeout(() => save(192, 'icon-192.png'), 400);
+};
+draw(512);
+</script></body></html>
